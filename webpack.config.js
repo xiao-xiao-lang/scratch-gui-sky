@@ -14,7 +14,8 @@ const postcssImport = require('postcss-import');
 const STATIC_PATH = process.env.STATIC_PATH || '/static';
 const {APP_NAME} = require('./src/lib/brand');
 // 指向云盘本机网关（登录 / 令牌托管 / /api/v4 转发），只用于 devServer，不参与前端打包
-const {createPdriveDevMiddleware} = require('../skyeditor-pdrive/gateway.cjs');
+// 源码与 SKY-Editor/desktop 的 src-main/pdrive-gateway.cjs 同源，仓库内 scripts/pdrive-gateway.cjs 为其副本
+const {createPdriveDevMiddleware} = require('./scripts/pdrive-gateway.cjs');
 
 const root = process.env.ROOT || '';
 if (root.length > 0 && !root.endsWith('/')) {
@@ -195,12 +196,12 @@ const base = {
             'scratch-render-fonts$': path.resolve(__dirname, 'src/lib/tw-scratch-render-fonts'),
             // bilup-ui 官方布局：lucide-react 1.x 的 module 字段指向 ESM(.mjs)，webpack 4 无法解析其 named export，强制走 CJS 构建
             'lucide-react$': path.resolve(__dirname, 'node_modules/lucide-react/dist/cjs/lucide-react.js'),
-            // bilup-ui 官方布局：Bilup 私有 npm 包映射。l10n/storage/svg-renderer 与 TurboWarp fork 同源且 SKY 已装，直接复用本地已安装包（接口等价）；rotur-sdk 无对应，映射克隆源 accounts-sdk 构建产物
+            // bilup-ui 官方布局：Bilup 私有 npm 包映射。l10n/storage/svg-renderer 与 TurboWarp fork 同源且 SKY 已装，直接复用本地已安装包（接口等价）；rotur-sdk 映射到 Bilup/accounts-sdk 构建产物（已改为 github 依赖）
             '@bilup/scratch-l10n$': path.resolve(__dirname, 'node_modules/@turbowarp/scratch-l10n/dist/l10n.js'),
             '@bilup/scratch-l10n/locales/editor-msgs': path.resolve(__dirname, 'node_modules/@turbowarp/scratch-l10n/locales/editor-msgs.js'),
             '@bilup/scratch-storage$': path.resolve(__dirname, 'node_modules/@turbowarp/scratch-storage/dist/node/scratch-storage.js'),
             '@bilup/scratch-svg-renderer$': path.resolve(__dirname, 'node_modules/@turbowarp/scratch-svg-renderer'),
-            'rotur-sdk$': path.resolve('E:/秦始皇计划/第三方编辑器临时存放文件/Bilup/accounts-sdk/dist/index.js'),
+            'rotur-sdk$': path.resolve(__dirname, 'node_modules/accounts-sdk/dist/index.js'),
             // lib/git 移植：Bilup 直接用裸 `jszip`，SKY 只装了 @turbowarp/jszip（同源 fork），
             // 用 alias 统一到已安装包，避免为一个纯工具库再装一份 jszip。
             'jszip$': path.resolve(__dirname, 'node_modules/@turbowarp/jszip'),
@@ -232,7 +233,7 @@ const base = {
                 path.resolve(__dirname, 'node_modules/@xterm/xterm'),
                 path.resolve(__dirname, 'node_modules/@xterm/addon-fit'),
                 path.resolve(__dirname, 'node_modules/lucide-react'),
-                path.resolve('E:/秦始皇计划/第三方编辑器临时存放文件/Bilup/accounts-sdk')
+                path.resolve(__dirname, 'node_modules/accounts-sdk')
             ],
             loader: 'babel-loader',
             options: {
