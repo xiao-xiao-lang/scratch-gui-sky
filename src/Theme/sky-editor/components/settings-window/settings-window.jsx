@@ -70,7 +70,7 @@ import {
     sessionManager,
     bindSessionApi,
     solvePow,
-} from '../../../../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 
 
 import {PlaceholderTab} from './placeholder-tab.jsx';

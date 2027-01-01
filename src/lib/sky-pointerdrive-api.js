@@ -30,7 +30,7 @@ import {
     pdriveGatewayRequest,
     pdriveGatewayUploadChunk,
     fetchPdriveSession
-} from '../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 
 /** 指向云盘在统一账号中心里的提供方 id */
 export const PDRIVE_PROVIDER = PDRIVE_PROVIDER_ID;

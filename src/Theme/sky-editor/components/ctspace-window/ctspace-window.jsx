@@ -18,7 +18,7 @@ import {
     revokeDriveShare,
     uploadDriveFile
 } from '../../../../lib/sky-pointerdrive-api.js';
-import {accounts} from '../../../../../../skyeditor-account/src/index.js';
+import {accounts} from 'skyeditor-account';
 import notificationCenter from '../../../../lib/sky-notification-center.js';
 import {exportProjectArchive} from '../../../../lib/project-formats/export-formats';
 import {FORMAT} from '../../../../lib/project-formats/detect';

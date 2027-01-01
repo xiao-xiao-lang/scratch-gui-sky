@@ -27,7 +27,7 @@ import {
     fetchProfile,
     fetchQrCode,
     readAuth
-} from '../../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 import styles from './netease-login-modal.css';
 
 const POLL_INTERVAL = 2000;

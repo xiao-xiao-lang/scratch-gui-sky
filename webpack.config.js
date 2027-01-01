@@ -202,6 +202,8 @@ const base = {
             '@bilup/scratch-storage$': path.resolve(__dirname, 'node_modules/@turbowarp/scratch-storage/dist/node/scratch-storage.js'),
             '@bilup/scratch-svg-renderer$': path.resolve(__dirname, 'node_modules/@turbowarp/scratch-svg-renderer'),
             'rotur-sdk$': path.resolve(__dirname, 'node_modules/accounts-sdk/dist/index.js'),
+            // skyeditor-account 暂无公开仓库：指向仓库内临时占位实现，保证构建与界面可用
+            'skyeditor-account$': path.resolve(__dirname, 'src/shims/skyeditor-account.js'),
             // lib/git 移植：Bilup 直接用裸 `jszip`，SKY 只装了 @turbowarp/jszip（同源 fork），
             // 用 alias 统一到已安装包，避免为一个纯工具库再装一份 jszip。
             'jszip$': path.resolve(__dirname, 'node_modules/@turbowarp/jszip'),
@@ -261,12 +263,6 @@ const base = {
             loader: 'babel-loader',
             include: [
                 path.resolve(__dirname, 'src'),
-                // SKYEditor 账户模块（与 scratch-gui 平级仓库），经相对路径引用，需交由 Babel 转译
-                path.resolve(__dirname, '../skyeditor-account/src'),
-                // SKYEditor 自研绘图引擎（与 scratch-gui 平级仓库），经 file: 依赖软链进来
-                path.resolve(__dirname, '../skyeditor-paint/src'),
-                // resolve.symlinks=false 时模块路径保留在 node_modules 下，需再放行一份
-                path.resolve(__dirname, 'node_modules/skyeditor-paint/src'),
                 /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
                 /node_modules[\\/]pify/,
                 /node_modules[\\/]@vernier[\\/]godirect/

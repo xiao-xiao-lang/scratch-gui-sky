@@ -20,4 +20,4 @@ export {
     checkQrCode,
     fetchProfile,
     completeLogin
-} from '../../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';

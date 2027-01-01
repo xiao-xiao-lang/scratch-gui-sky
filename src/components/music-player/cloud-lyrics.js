@@ -2,7 +2,7 @@
 // 云端接口返回的首页推荐 / 搜索 / 网络歌单曲目默认不带 LRC；播放到某一首云曲时，
 // 根据曲目携带的网易云 id（或外链 URL 中的 id）懒加载歌词，避免一次性请求整个歌单。
 // 缓存放在独立的 localStorage key 中并限制条数：离线/再次播放直接命中，不重复请求。
-import {withCookie} from '../../../../skyeditor-account/src/index.js';
+import {withCookie} from 'skyeditor-account';
 
 export const LYRICS_CACHE_KEY = 'sky-editor-music-player:lyrics-cache:v1';
 const CACHE_LIMIT = 300;

@@ -18,7 +18,7 @@ import {
     apiClient,
     sessionManager,
     setApiBaseUrl
-} from '../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 
 /** 站点根地址（用于「分享页 / 网页版」等对外链接） */
 export const CTSPACE_BASE = CREATOR_BASE_URL.replace(/\/api\/?$/, '');

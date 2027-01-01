@@ -6,7 +6,7 @@ import {
     sessionManager,
     bindSessionApi,
     setApiBaseUrl
-} from '../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 
 // 浏览器端统一走「同源代理」访问创客次元 API：URL 形如 /api/<path>，
 // 由 webpack devServer.proxy（生产为等价反向代理）转发到

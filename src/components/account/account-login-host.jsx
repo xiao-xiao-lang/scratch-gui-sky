@@ -11,7 +11,7 @@
  */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 
-import {accounts} from '../../../../skyeditor-account/src/index.js';
+import {accounts} from 'skyeditor-account';
 import CtspaceLoginModal from './ctspace-login-modal.jsx';
 import PointereLoginModal from './pointere-login-modal.jsx';
 import PdriveLoginModal from './pdrive-login-modal.jsx';

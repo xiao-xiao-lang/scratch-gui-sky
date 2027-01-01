@@ -29,7 +29,7 @@ import {
     getCachedDecoCatalog,
     syncProfileMedia,
     syncProfileMediaCatalog
-} from '../../../../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 import {clearSkyEditorCloud} from '../../../../lib/sky-editor-cloud.js';
 import notificationCenter from '../../../../lib/sky-notification-center.js';
 import settingsIcon from '../../../../components/menu-bar/icon--settings.svg';

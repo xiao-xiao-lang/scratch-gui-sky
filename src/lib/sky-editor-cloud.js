@@ -13,7 +13,7 @@ import {
     apiClient,
     CTSPACE_CLOUD_SERVER,
     CloudProjectApi
-} from '../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 
 const PRIMARY_PROVIDER_ID = 'ctspace';
 

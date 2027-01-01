@@ -41,7 +41,7 @@ import {
     resendVerificationEmail,
     parseCallbackUrl,
     resolveRedirectUri
-} from '../../../../skyeditor-account/src/index.js';
+} from 'skyeditor-account';
 
 import ThemedWindow from '../tw-themed-window/themed-window.jsx';
 import styles from './ctspace-login-window.css';

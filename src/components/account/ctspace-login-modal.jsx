@@ -20,7 +20,7 @@ import {injectIntl, intlShape} from 'react-intl';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-import {apiClient, sessionManager, solvePow} from '../../../../skyeditor-account/src/index.js';
+import {apiClient, sessionManager, solvePow} from 'skyeditor-account';
 import {setSkyEditorCloud} from '../../lib/sky-editor-cloud.js';
 import {messages} from '../../Theme/sky-editor/components/settings-window/settings-messages';
 import ThemedWindow from '../tw-themed-window/themed-window.jsx';

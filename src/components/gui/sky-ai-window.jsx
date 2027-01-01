@@ -7,7 +7,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import ThemedWindow from '../tw-themed-window/themed-window.jsx';
 import {buildProjectFileTree} from './project-fs/project-fs-tree.js';
 import {createSkyEditorApi} from '../../lib/sky-editor-api.js';
-import {accounts} from '../../../../skyeditor-account/src/index.js';
+import {accounts} from 'skyeditor-account';
 
 import skyAiIcon from './icon--sky-ai.svg';
 

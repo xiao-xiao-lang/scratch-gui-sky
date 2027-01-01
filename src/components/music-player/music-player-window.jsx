@@ -74,7 +74,7 @@ import {
     clearAllLocalData
 } from './storage';
 import {readAuth, withCookie} from './netease-auth';
-import {accounts} from '../../../../skyeditor-account/src/index.js';
+import {accounts} from 'skyeditor-account';
 import {
     closeMusicPlayer,
     setCurrentTrack,
